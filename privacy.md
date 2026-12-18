@@ -1,6 +1,6 @@
 # Liftometer Privacy Policy (beta)
 
-**Effective date: December 7, 2026 (Liftometer 0.4.86, build 125)**
+**Effective date: December 18, 2026 (Liftometer 0.4.88, build 127)**
 
 Liftometer is a velocity-based training app for iPhone and Apple Watch, currently in beta. Your training data lives
 on your devices. This page says exactly when anything leaves them, where it goes, and how to stop it.
@@ -10,7 +10,7 @@ on your devices. This page says exactly when anything leaves them, where it goes
 | What | Leaves your phone? | Where it goes |
 |---|---|---|
 | Workouts, sensor recordings, velocity results, programs | Only through the options below | — |
-| **Apple Health data** | **Never without your permission** | Only to the coach, if you turn on **Coach data** and **Apple Health with the coach**; your heart rate for each set to the app's iCloud database, if you turn on **Heart rate with sets**; and, if you use the Points card, the times and length of workouts imported from Health to our server |
+| **Apple Health data** | **Never without your permission** | Only to the coach, if you turn on **Coach data** and **Apple Health with the coach**; your heart rate for each set to the app's iCloud database, if you turn on **Heart rate with sets**; and, if you use the Points card, the times and length of workouts imported from Health to our server. With **Apple Health with the coach** off, it can still affect two things the coach gets (see Apple Health below) |
 | **Your location** (outdoor walks, runs, rides) | **Never, except for directions and a route's map:** when you search for a place, build a route or go off one, the places you search for or choose and your position go to Apple Maps; while a walk or run's route map is on screen, Apple Maps receives the area shown and may receive your position | Used on your Watch and phone for distance and pace; Apple Maps only for a route's directions and its map |
 | A copy of your workouts | Yes, unless you turn off iCloud sync | Your own private iCloud. We can't read it |
 | Beta metrics, app-usage metrics and sensor recordings | Only if you turn on **Share set and app-usage data** (off until you do) | The app's iCloud database, for the developer |
@@ -72,8 +72,15 @@ design a training block, Liftometer asks: **Share your Apple Health data with yo
 - workouts and body weight imported from Apple Health.
 
 Nothing on this list is shared until you tap **Share Health data**, or turn on **Apple Health with the coach** in Settings › Privacy & security (shown under Coach data). That row shows under **Coach data** only while Coach data
-is on; turning Coach data on doesn't turn it on. If you choose **Not now**, the coach works without it. You can change your answer at any time with that setting. That includes what the app works out from them: without your yes, the coach's
-suggestions use only a weight you typed in the app or imported from a file. While that setting is off, the conversation from before you turned it off is not sent to the coach; it stays on your screen.
+is on; turning Coach data on doesn't turn it on. If you choose **Not now**, the coach works without it. You can change your answer at any time with that setting. Without your yes, the only body weight the app sends the coach is one you typed in the app or imported from a file.
+Apple Health can still affect two things in what the coach gets, as the paragraph below says. While that setting is off, the conversation from before you turned it off is not sent to the coach; it stays on your screen.
+
+**What Apple Health can still affect.** With **Coach data** on and **Apple Health with the coach** off, your Health
+workouts and Health body weights are not sent to the coach, but they can affect two things it gets. The first is your
+lifter level (new, intermediate or advanced). You can choose it when you set up the app, and the app can raise it from
+your workout history; cardio workouts and body weight from Apple Health can count toward that. The second is which of your
+lifts the summary covers: it is built from your most recent workouts, and workouts imported from Apple Health count among
+them.
 
 Builds before 0.4.53 sent Health-derived lines without asking; the server strips them for those builds. It strips
 their body-weight lines too, because it can't tell a Health weight from one typed in the app.
@@ -150,7 +157,7 @@ From a chat's menu you can copy a message, or export a chat or all your chats as
 
 ## What the coach sees
 
-For each lift, the coach also sees the next plate step the app would offer, the effort you rated your last session's working sets at, and your program's current set scheme: sets, reps, step-down rung and stall count. These come from your own log, like everything else the coach sees.
+For each lift, the coach also sees the next plate step the app would offer, the effort you rated your last session's working sets at, and your program's current set scheme: sets, reps, step-down rung and stall count. These come from your own log.
 
 ## Points
 
@@ -306,13 +313,24 @@ Recordings of a deleted workout that are still on your Watch are not uploaded wh
 gone for good, the Watch deletes them when it next reaches your phone, or the phone deletes them with its other old
 recordings.
 
-**Your Watch's storage:** Bar-speed recordings wait on your Watch until they reach your phone. If your Watch is
-almost out of storage when you start a lifting workout, the app deletes its oldest bar-speed recordings from the
-Watch to make room for the new one, never one from the same day or the last four hours. A recording that had not
-yet reached your phone is then lost; your workouts, sets and heart rate are not. When your Watch is almost full
-and recordings are waiting, its first screen says so and its More… screen offers **Send to iPhone**, which asks
-your phone to take them. More… also offers **Free up space** when there are older recordings to delete: it
-deletes the oldest from the Watch, and what had not yet reached your phone is lost. Your Watch tells your phone
+**Your Watch's storage:** Bar-speed recordings wait on your Watch to be sent to your phone. The Watch also removes one
+when your phone confirms that it already has it, or that its workout was deleted for good.
+
+Some are deleted to save space. If your Watch is almost out of storage when you start a lifting workout, the app
+deletes its oldest bar-speed recordings to make room for the new one. Otherwise, when you start a lifting or cardio
+workout, it deletes bar-speed recordings that are at least 30 days old; if there are many, the rest go at a later
+start. Neither takes a recording from the same day or the last four hours.
+
+You can delete them yourself on the Watch, under More…: **Delete waiting bar speed** deletes those that are at least 3
+days old, and **Free up space**, when it is offered, deletes the oldest first, which can include today's.
+
+Bar speed deleted in these ways before it reached your phone is lost. Your workouts, sets and heart rate are not.
+
+Between workouts, More… offers **Send to iPhone** when bar speed has waited at least 3 days, or when your Watch is
+almost full and recordings are waiting; it asks your phone to take them. When your Watch is almost full and recordings
+are waiting, its first screen says so.
+
+Your Watch tells your phone
 how much room it has left; how many recordings are waiting, how large they are and how old the oldest is;
 whether it deleted recordings to make room or is recording without bar speed; when its last transfer finished, when one
 last failed and with which system error, how many have failed since that finish and how many recordings are stuck;

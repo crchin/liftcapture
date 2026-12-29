@@ -1,6 +1,6 @@
 # Liftometer Privacy Policy (beta)
 
-**Effective date: December 18, 2026 (Liftometer 0.4.88, build 127)**
+**Effective date: December 29, 2026 (Liftometer 0.4.88, build 127)**
 
 Liftometer is a velocity-based training app for iPhone and Apple Watch, currently in beta. Your training data lives
 on your devices. This page says exactly when anything leaves them, where it goes, and how to stop it.
@@ -97,7 +97,7 @@ These features send data to the Liftometer server, which is hosted by **Cloudfla
 **Before your first message or block design, the app shows you this list and asks you to continue.** Your answer and
 the version of this policy you saw are recorded on our server, so we can show that you agreed. You can withdraw by
 turning off **Coach data** in Settings › Privacy & security, which turns off **Apple Health with the coach** too, or
-only the Health part with its own row; turning off Coach data stops the coach until you agree again.
+only the Health part with its own row; turning off Coach data stops the coach until you agree again, with one exception: safety replies. A message our server recognizes as being about self-harm or an eating disorder gets a fixed reply written by us, and one it recognizes as a heart or fainting warning sign gets our fixed warning. No model is called and nothing is sent to Anthropic for these. The self-harm and eating-disorder reply is normally kept for resending, as any reply is, with a usage row that shows no cost; the heart and fainting warning is not kept.
 
 - **Coach chat** (Pro; currently limited to invited testers): each message, typed or asked aloud during a workout,
   sends your recent conversation (up to 24 messages) and a summary of your training. The summary covers:
@@ -126,7 +126,7 @@ days, unless it must keep it longer to enforce its usage policy or to comply wit
 ([Anthropic's privacy center](https://privacy.claude.com/en/articles/7996866)). Anthropic does not use it to train
 its models.
 
-Our server does not store your messages, your plan note or file rows, and of your summary only what is kept with a coach reply that proposed a plan change (below). It keeps:
+Our server does not store your messages, your plan note or file rows as such; a kept coach reply or a kept block design can quote them (below). Of your summary it keeps only what is kept with a coach reply that proposed a plan change, or with a block design. It keeps:
 
 - an account ID it creates for you, linked to Apple's identifier for your download of the app or, when that isn't
   available (as on TestFlight), to a random ID generated on your phone;
@@ -141,6 +141,7 @@ Our server does not store your messages, your plan note or file rows, and of you
 - the import formats you used (identified by their column names, never rows) with the number of sets imported;
 - a shared list of file formats: a format's column names and the app name given for it, not linked to you, so the next person with the same file gets its mapping and sees that app name. It is not deleted with your account;
 - recent coach replies, so a dropped answer can be resent, each with its time, the model, the amount used and how the reply ended. A reply can quote what you wrote. A reply that proposed a plan change is also kept with: the change as the server checked and corrected it; for each lift it touches, the lift's strength estimate, whether that estimate comes from bar speed or effort ratings, and what the app itself suggested for the lift (reduce, hold or step up); the week of your block and which version of its plan the change was for; your app's build and the version of the coach's instructions; whether that turn was about pain or a warning sign; and whether Health data was allowed for it. If the server's own checks turned a proposed change down, the names of those checks are kept. Replies over 24 hours old are deleted when the next reply is stored, so your last replies stay until you use the coach chat again.
+- the latest block design the coach made for you, so that if your phone repeats the request within ten minutes it gets the same answer and not a second design. It is removed when your next design is stored or requested, or when you delete your coaching data or your account. There is no timer on it, so until one of those it stays.
 
 Coach replies older than a day are removed when your next reply is stored. The other records have no automatic expiry today. They are deleted when you delete your
 account, except the usage log and the shared list of file formats (see Data deletion). Server logs record request details. For a coach turn, a log line can name the check that acted and say that the turn was about a heart or fainting warning sign, self-harm, an eating disorder, or a lifter treated as under 18. That line carries no account ID and none of your words; a line about a refused plan change can hold a few words of the coach's reply. When a block design is corrected, the log
@@ -151,7 +152,7 @@ include your IP address.
 **Delete my coaching data** (Settings › Coaching, shown while Coaching is on) erases the stored coach replies and unlinks your usage rows from
 you, with your account ID on them replaced by the word "deleted" and any block design removed from them, without
 deleting the account; the app clears its local chat too. Your month's message count is kept, so deleting cannot
-reset your allowance.
+reset your allowance. The deletion erases what is stored at that moment. A message our server had not yet taken in at that moment is handled as a new one, even if you sent it just before: its reply can be kept, and it can be counted.
 
 From a chat's menu you can copy a message, or export a chat or all your chats as a text file through the share sheet. The file holds the words you and the coach exchanged and each card's visible lines, never the coach's summary of your training. Nothing leaves the phone unless you share it.
 
@@ -351,7 +352,7 @@ Your account is gone from our server at once. This deletes, at once:
 The rest follows, usually within minutes, and is retried until done:
 
 - your message allowance, purchase status and message-pack records;
-- your consent record and your coach history: the recent coach replies kept for resending.
+- your consent record and your coach history: the recent coach replies kept for resending and the latest block design.
 
 If the app closes before the deletion has finished, the app continues it the next time you open it with a connection. If it
 could not confirm the deletion with our server within seven days, or our server does not accept the repeated

@@ -11,7 +11,7 @@ on your devices. This page says exactly when anything leaves them, where it goes
 |---|---|---|
 | Workouts, sensor recordings, velocity results, programs | Only through the options below | — |
 | **Apple Health data** | **Never without your permission** | Only to the coach, if you turn on **Coach data** and **Apple Health with the coach**; your heart rate for each set to the app's iCloud database, if you turn on **Heart rate with sets**; and, if you use the Points card, the times and length of workouts imported from Health to our server. With **Apple Health with the coach** off, it can still affect two things the coach gets (see Apple Health below) |
-| **Your location** (outdoor walks, runs, rides) | **Never, except for directions and a route's map:** when you search for a place, build a route or go off one, the places you search for or choose and your position go to Apple Maps; while a walk or run's route map is on screen, Apple Maps receives the area shown and may receive your position | Used on your Watch and phone for distance and pace; Apple Maps only for a route's directions and its map |
+| **Your location** (outdoor walks, runs, rides) | **Never, except for directions and a route's map:** when you search for a place, build a route or go off one, the places you search for or choose and your position go to Apple Maps; while you build a route, or a walk or run's route map is on screen, Apple Maps receives the area shown and may receive your position | Used on your Watch and phone for distance and pace; Apple Maps only for a route's directions and its map |
 | A copy of your workouts | Yes, unless you turn off iCloud sync | Your own private iCloud. We can't read it |
 | Beta metrics, app-usage metrics and sensor recordings | Only if you turn on **Share set and app-usage data** (off until you do) | The app's iCloud database, for the developer |
 | Coach chat, training-block design, import help | Only when you use those features | Our server (Cloudflare) and Anthropic's Claude |
@@ -32,14 +32,14 @@ recognition service handles them.
 If you pick an outdoor cardio type (Outdoor Walk, Run or Cycle), the app asks for your location once, before you
 start. Your phone and your Watch each ask for location separately; a walk recorded by the Watch alone needs the
 Watch's permission. Location is used only while that workout is recording, and while you build or pick a route (to know how far its start is), to measure distance and pace and to say the turns on a route. The app saves the routes you build and name. It does not record the path you took. Apart from a route's directions and its map (below), it does not upload your location, never includes it in beta metrics, and never shows it to the coach.
-The distance and pace it produces are saved with the workout on your devices and to Apple Health; they reach the coach
+The distance and duration are saved with the workout on your devices and used to work out your pace; with your permission the distance is also written to Apple Health; they reach the coach
 only under your Apple Health choice below. Indoor types never use location. If you decline, outdoor workouts record
 without distance.
 
 If you build a route, the app asks Apple Maps for directions. Apple receives the start, the places you search for or
 choose and, when you go off the route or ask for directions to its start, your position at that moment, under Apple's
 privacy policy; we receive nothing. The routes you build and name are saved on your phone only and are never
-uploaded: never to Liftometer's servers or the chat coach, and never in beta metrics. A route you start without naming it, and the guidance state of a session on a route (how far along it you are and, after a re-route, a new line based on where you were), are kept on this phone so the guidance can go on if the app closes. The app removes them when the session ends, checks for leftovers each time it opens, and removes them with your workouts if you erase them on this phone. Delete a route any time under Routes; its line, turns and stops go
+uploaded: never to Liftometer's servers or the chat coach, and never in beta metrics. Saved routes, a route you started without naming it, and a session's guidance state may be included in your iPhone's own backup (iCloud Backup, or a backup to a computer). That backup is yours and Apple's; we do not receive it. A route you start without naming it, and the guidance state of a session on a route (how far along it you are and, after a re-route, a new line based on where you were), are kept on this phone so the guidance can go on if the app closes. The app removes them when the session ends, checks for leftovers each time it opens, and removes them with your workouts if you erase them on this phone. Delete a route any time under Routes; its line, turns and stops go
 with it. During a walk or run on a route, the phone can show Apple's map with your route and where you are. To draw
 it, Apple Maps receives the area shown and may receive your position. Hide map takes the map away; directions still
 ask Apple Maps when you go off the route.
@@ -80,7 +80,7 @@ workouts and Health body weights are not sent to the coach, but they can affect 
 lifter level (new, intermediate or advanced). You can choose it when you set up the app, and the app can raise it from
 your workout history; cardio workouts and body weight from Apple Health can count toward that. The second is which of your
 lifts the summary covers: it is built from your most recent workouts, and workouts imported from Apple Health count among
-them.
+them. One more case: a walk, run or ride that Liftometer itself recorded, when the app restores it from Apple Health, is treated as the app's own workout. Its type, date and length can appear in the coach's summary even with **Apple Health with the coach** off, and it syncs as a workout summary to your private iCloud if that is on. Its heart rate and zones still follow the Health switches and are not in that summary.
 
 Builds before 0.4.53 sent Health-derived lines without asking; the server strips them for those builds. It strips
 their body-weight lines too, because it can't tell a Health weight from one typed in the app.
@@ -107,6 +107,7 @@ only the Health part with its own row; turning off Coach data stops the coach un
   - your preferences, your plan, the planned days still ahead in any block you're running (so a change can land
     on the right day), and whether you skipped or are making up a planned day;
   - body weight you logged in the app or imported from a file;
+  - the equipment you have (as you said, or as the app assumes), the exercises and words you avoid, any temporary limit on equipment or exercises in force, your rest and warm-up settings, and a short note of the last coach change you accepted and whether it can still be undone;
   - the routine and starting numbers you entered on the onboarding card, if you did: its split, days a week, each day's name and lifts, and your best recent and all-time sets as you typed them.
 
   It includes Health data only if you allowed it (see Apple Health). The app never attaches your location to a
@@ -117,7 +118,7 @@ only the Health part with its own row; turning off Coach data stops the coach un
   questions and the training days you chose for each lift go with it, so the coach can shape the block's weeks. The
   same Health choice applies.
 - **Import help** (anyone, only when you tap it): for a workout file the app doesn't recognize, the app sends the
-  first 25 lines (column names plus up to 24 rows) and any app name you type, to work out the columns.
+  first 25 rows of the file (column names plus up to 24 rows), cut off at 8,000 characters, and any app name you type, to work out the columns.
 
 **Safety notices:** When you send a message to the coach or finish speaking to the workout mic, the app checks the words, on your phone, for signs of a possible heart or fainting emergency, self-harm or an eating disorder. It is a simple match of words: it can miss things, and it is not a diagnosis. If it finds a match it shows a fixed safety notice at once, without waiting for our server, even if the message cannot be sent (no agreement yet, no messages left, no connection). A heart or fainting notice can offer **Pause workout** while a workout is running, and when it came from the workout mic the app's voice reads it aloud if your sound settings allow. The app never speaks a self-harm or eating-disorder notice: those only show on the screen (VoiceOver, if you use it, reads the screen as it always does). The app keeps no record that a notice was shown and sends none: we are not told that you saw one. The notice changes nothing about the message itself: whether it is saved in your chat and whether it goes to our server is decided as for any other message. Our server runs safety checks of its own on a message it receives and can answer with a fixed reply; what its logs keep about such a turn is listed with the usage log and server logs below. A self-harm notice offers **Find a helpline** (findahelpline.com) and, if your phone's region is set to the United States, **Call 988** and **Text 988**. Tapping one asks your phone to open that link; the app passes along nothing about you.
 
@@ -129,7 +130,7 @@ its models.
 Our server does not store your messages, your plan note or file rows as such; a kept coach reply or a kept block design can quote them (below). Of your summary it keeps only what is kept with a coach reply that proposed a plan change, or with a block design. It keeps:
 
 - an account ID it creates for you, linked to Apple's identifier for your download of the app or, when that isn't
-  available (as on TestFlight), to a random ID generated on your phone;
+  available (as on TestFlight), to a random ID generated on your phone; your phone sends that random ID each time it asks our server for a new session (about every half hour of use), even when Apple's identifier is available;
 - your message allowance and purchase status, from the purchase records the app sends and Apple's purchase
   notifications. From these it keeps only your Pro end date and a record of each message pack you buy. When you buy,
   renew or get a refund, Apple sends our server a signed record of that purchase: the product, dates, price, store
@@ -184,7 +185,7 @@ to the anonymous metrics ID. They are deleted with your account.
 Joining a community needs an invite link from its host. Before you join, the app shows what the board will show. While
 you are a member, our server keeps your membership (your competition handle, or "anonymous" if you choose that), and
 each week a row of counts: sessions done against your target, planned block sets against sets done, and sets total
-against sets the Watch captured. The app suggests a handle, a word and an animal picked on your phone; only the handle
+against sets the Watch captured. Finished sessions imported from Apple Health count in the first of those; sessions imported from a file do not. The app suggests a handle, a word and an animal picked on your phone; only the handle
 you keep reaches the server. The board ranks those ratios, never the weight you lift. Other members see your
 handle and your place; the host sees the member count and the board, nothing else. Leave from the
 community's screen (**Leave community**, then confirm); the row is marked ended and kept until you delete your account. Invites you create are kept
@@ -244,9 +245,7 @@ email or Apple ID.
 4. **Heart rate with sets** (the **Heart rate with sets** row): your heart rate for each set, as its average and peak,
    or, if you choose **Zone only**, just its zone (Easy, Steady or Hard, against your max heart rate); in either form,
    also how long your heart rate took to settle after the set. Your Apple Watch measures it during the workout, so it
-   is Apple Health data; this row is the one way any of it enters the shared data, and nothing else from Apple Health
-   ever does, apart from the rest timing in item 1, which says only whether your heart rate ended a rest, never a
-   value.
+   is Apple Health data; this row is the one way any of it enters the shared data, and nothing else from Apple Health ever does, apart from two things that carry no heart-rate value: the rest timing in item 1, which says only whether your heart rate ended a rest; and one log line, with the seconds elapsed, saying that neither device had measured any distance two minutes into an outdoor workout, which is written only if the Watch had received at least one heart-rate reading.
 
 **Help improve velocity detection.** The card asks for the last two separately, under their own heading, because they
 are what we use to make bar-speed detection better: the raw wrist motion shows where each rep starts and ends, and
@@ -294,6 +293,7 @@ iCloud data. The Liftometer website can show it to you in your browser after you
 - No sale of your data, ever. Data reaches other companies only as described here:
   - Apple (iCloud, App Store, TestFlight, speech recognition, Health, Maps for route directions and a route's map);
   - Cloudflare (our server host);
+  - GitHub (hosts this policy page and receives an ordinary web request when you open it; Liftometer attaches no workout or account data);
   - Anthropic (the coach's AI model).
 
 ## TestFlight
@@ -304,7 +304,7 @@ send through TestFlight are shared with the developer.
 
 ## Data deletion
 
-**Deleting a workout:** If you delete a workout, it leaves your history and your plan and waits on this phone in **Recently Deleted** (under History) for 30 days. There you can restore it, or delete it for good sooner with **Delete now** (or **Empty**, for all of them), each after a confirmation. After its 30 days the app removes it the next time it opens. A planned workout you have not started is removed at once. The copy you already
+**Deleting a workout:** If you delete a workout, it leaves your history and your plan and waits on this phone in **Recently Deleted** (under History) for 30 days. There you can restore it, or delete it for good sooner with **Delete now** (or **Empty**, for all of them), each after a confirmation. After its 30 days the app removes it the next time it opens. A planned workout you have not started is removed at once. Deleting a workout that came from Apple Health leaves the original in Apple Health; the app does not delete Health data. This phone skips importing it again while it remembers the deletion (it remembers the latest 500), and restoring it from Recently Deleted brings it back. The copy you already
 shared for the beta stays on the server marked deleted and is left out of every analysis; it is not erased.
 The app keeps trying for a few days; if it can't reach iCloud by then, it tells you and you can retry.
 Restoring it from Recently Deleted within 30 days takes the mark off. The app keeps trying for a few days; if it
@@ -317,8 +317,7 @@ recordings.
 **Your Watch's storage:** Bar-speed recordings wait on your Watch to be sent to your phone. The Watch also removes one
 when your phone confirms that it already has it, or that its workout was deleted for good.
 
-Some are deleted to save space. If your Watch is almost out of storage when you start a lifting workout, the app
-deletes its oldest bar-speed recordings to make room for the new one. Otherwise, when you start a lifting or cardio
+Some are deleted to save space. If your Watch is almost out of storage when you start a workout set to record wrist motion, the app may delete its oldest bar-speed recordings to make room for the new one. Otherwise, when you start a lifting or cardio
 workout, it deletes bar-speed recordings that are at least 30 days old; if there are many, the rest go at a later
 start. Neither takes a recording from the same day or the last four hours.
 

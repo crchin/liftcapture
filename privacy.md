@@ -349,6 +349,8 @@ Your account is gone from our server at once. This deletes, at once:
   closed for its members; its name and events stay on the server, no longer linked to you;
 - the import formats you confirmed.
 
+If your phone had already sent a request when you deleted, that request can still write one of these rows a moment later. Our server's regular cleanup removes or unlinks rows left under a deleted account, at the earliest two hours after the deletion, and keeps trying until it has. A row written after that last cleanup is not covered. The deletion does not change shared totals that were never linked to you: how often someone else's invite was used, how many people confirmed a file format, a community's events.
+
 The rest follows, usually within minutes, and is retried until done:
 
 - your message allowance, purchase status and message-pack records;
@@ -361,9 +363,7 @@ request, the app stops and tells you, so you can start the deletion again.
 **What we keep:** the usage log rows stay for our cost accounting, with what is listed for the usage log above, but
 with your account ID replaced by the word "deleted" and any block design removed from them. Nothing in them identifies you any more; the codes described above stay. The shared list of file formats stays too; it was never linked to you. The log also gains one entry, not linked to you, recording that an account was deleted.
 
-**After a deletion** the server keeps your former account ID and the time of the deletion, for one purpose: to refuse the session your phone
-already held (a session lasts at most 30 minutes). That ID stops being used after 31 minutes and is removed at the
-next cleanup.
+**After a deletion** the server keeps your former account ID and the time of the deletion, for two purposes: to refuse any session your phone still held, and to find and remove rows left under that ID. It is removed by the cleanup no sooner than two hours after the deletion, and only once the rest of the deletion above has finished; if that part cannot finish, the ID stays. The deleted account cannot be signed into again: signing in afterwards gives you a new account.
 
 Purchases are Apple's: deleting your account doesn't cancel a subscription (cancel it in iPhone Settings › Apple ID ›
 Subscriptions), and Pro comes back on this phone from your App Store purchase.
